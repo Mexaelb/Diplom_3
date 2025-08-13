@@ -21,3 +21,6 @@ class FeedOrderLocators:
     locator_total_counter = By.XPATH, "//p[@class='OrderFeed_number__2MbrQ text text_type_digits-large']"
     locator_total_counter_today = By.XPATH, "//p[contains(text(), 'Выполнено за сегодня')]/following-sibling::p"
     locator_in_work = By.CSS_SELECTOR, "ul.OrderFeed_orderListReady__1YFem > li"
+    locator_load_animation_moda_order = By.CSS_SELECTOR, "img[alt='loading animation']"
+
+

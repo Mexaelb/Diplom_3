@@ -14,6 +14,17 @@ def driver_chrome():
     chrome.quit()
 
 
+@pytest.fixture(
+    # scope="session"
+)
+def driver_firefox():
+    firefox = webdriver.Firefox()
+    firefox.maximize_window()
+    firefox.get(Urls.url_base)
+    yield firefox
+    firefox.quit()
+
+
 @pytest.fixture(params=["chrome", "firefox"])
 def driver(request):
     global browser

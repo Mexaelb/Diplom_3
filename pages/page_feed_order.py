@@ -1,5 +1,6 @@
 import allure
 from locators.locators_feed_order import FeedOrderLocators
+from locators.locators_page_login import RecoveryPageLocators
 from pages.base_page import BasePage
 
 
@@ -14,10 +15,13 @@ class PageFeedOrder(BasePage):
 
     @allure.step('нажимаем на кнопку профиля в хедере')
     def click_button_profile_header(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
         self.click_element(FeedOrderLocators.locator_page_main_profile)
 
     @allure.step('нажимаем на кнопку лента заказов')
     def click_button_lenta_order(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay_2)
         self.click_element(FeedOrderLocators.locator_button_lenta_order)
 
     @allure.step('ожидаем надпись лента заказов ')
@@ -44,6 +48,7 @@ class PageFeedOrder(BasePage):
 
     @allure.step('нажимаем на кнопку войти')
     def click_button_login(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
         self.click_element(FeedOrderLocators.locator_button_login)
 
     @allure.step('нажимаем на кнопку оформить заказ')
@@ -60,6 +65,7 @@ class PageFeedOrder(BasePage):
 
     @allure.step('нажимаем на кнопку конструктор')
     def click_button_constructor(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
         self.click_element(FeedOrderLocators.locator_button_constructor)
 
     @allure.step("Добавление ингредиента в заказ")
@@ -68,6 +74,7 @@ class PageFeedOrder(BasePage):
 
     @allure.step('получаем id на окне принятого заказа')
     def get_id_order_modal(self):
+        self.wait_for_element_to_invisibility(FeedOrderLocators.locator_load_animation_moda_order)
         return self.get_text(FeedOrderLocators.locator_id_order)
 
     @allure.step('закрываем модальное окно с ингредиентами')

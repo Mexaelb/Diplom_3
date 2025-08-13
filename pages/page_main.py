@@ -1,4 +1,5 @@
 import allure
+from locators.locators_page_login import RecoveryPageLocators
 from pages.base_page import BasePage
 from locators.locators_main import MainLocators
 
@@ -14,10 +15,12 @@ class PageMain(BasePage):
 
     @allure.step('нажимаем на кнопку профиля в хедере')
     def click_button_profile_header(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
         self.click_element(MainLocators.locator_page_main_profile)
 
     @allure.step('нажимаем на кнопку конструктор')
     def click_button_constructor(self):
+        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
         self.click_element(MainLocators.locator_button_constructor)
 
     @allure.step('ожидаем булку в таблице')
